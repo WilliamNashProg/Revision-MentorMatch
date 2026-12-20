@@ -85,8 +85,8 @@ namespace MentorMatch.Data.Data
         {
             DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
 
-            // TODO: Retirer return 0; et compléter
-            return 0;
+            // Retirer return 0; et compléter
+            return _context.DemandesMentorat.Count(d => aujourdhui <= d.DateFin && d.EtudiantMentorId == null);
         }
     }
 }

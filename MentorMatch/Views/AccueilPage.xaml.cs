@@ -46,8 +46,8 @@ namespace MentorMatch.Views
 
         private void btnGererDemandes_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: Naviguer vers la page de gestion des demandes
-            throw new NotImplementedException();
+            // Naviguer vers la page de gestion des demandes
+            Frame.Navigate(typeof(GestionDemandesPage));
         }
     }
 }
