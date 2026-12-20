@@ -61,7 +61,7 @@ namespace MentorMatch.Views
                 return;
             }
 
-            // TODO: Compléter selon les exigences.
+            // Compléter selon les exigences.
             ContentDialog dialogue = new ContentDialog
             {
                 Title = "Supprimer la demande",

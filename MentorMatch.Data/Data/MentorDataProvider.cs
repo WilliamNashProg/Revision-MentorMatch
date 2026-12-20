@@ -33,8 +33,12 @@ namespace MentorMatch.Data.Data
         {
             DateOnly aujourdhui = DateOnly.FromDateTime(DateTime.Now);
 
-            // TODO: Retirer return new List<EtudiantMentor>(); et compléter selon la description de la méthode (voir l'interface)
-            return new List<EtudiantMentor>();
+            // Retirer return new List<EtudiantMentor>(); et compléter selon la description de la méthode (voir l'interface)
+            return _context.EtudiantsMentors
+                .Include(m => m.Demandes)
+                .Where(m => m.CompetencePrincipale == domaine && m.Demandes.Count(d => aujourdhui <= d.DateFin) < MaxDemandesActives)
+                .OrderBy(m => m.Prenom)
+                .ToList();
         }
     }
 }

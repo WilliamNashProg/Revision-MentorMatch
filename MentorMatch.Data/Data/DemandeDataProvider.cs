@@ -89,7 +89,14 @@ namespace MentorMatch.Data.Data
 
         public void RetirerMentor(int demandeId)
         {
-            // TODO: Compléter
+            // Compléter
+            DemandeMentorat? demande = _context.DemandesMentorat.Find(demandeId);
+            if (demande != null)
+            {
+                // On vide seulement la clé étrangère, car le mentor reste dans la base de données
+                demande.EtudiantMentorId = null;
+                _context.SaveChanges();
+            }
         }
 
         public int GetNombreDemandesEnCours()
