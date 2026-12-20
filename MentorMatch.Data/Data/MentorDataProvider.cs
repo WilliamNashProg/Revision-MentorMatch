@@ -25,7 +25,7 @@ namespace MentorMatch.Data.Data
 
         public int GetNombreTotalMentors()
         {
-            // TODO: Retirer return 0 et compléter (voir l'interface pour la description de la méthode)
+            // Retirer return 0 et compléter (voir l'interface pour la description de la méthode)
             return _context.EtudiantsMentors.Count();
         }
 
