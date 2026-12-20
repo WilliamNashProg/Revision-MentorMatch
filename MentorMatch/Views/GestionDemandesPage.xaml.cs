@@ -62,6 +62,22 @@ namespace MentorMatch.Views
             }
 
             // TODO: Compléter selon les exigences.
+            ContentDialog dialogue = new ContentDialog
+            {
+                Title = "Supprimer la demande",
+                Content = $"Voulez-vous vraiment supprimer la demande « {ViewModel.DemandeSelectionnee.Titre} » ?",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Close,
+                XamlRoot = this.XamlRoot
+            };
+
+            ContentDialogResult resultat = await dialogue.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ViewModel.SupprimerDemande();
+            }
         }
 
         private async void btnAssignerOuRetirerMentor_Click(object sender, RoutedEventArgs e)

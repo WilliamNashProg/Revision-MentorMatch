@@ -33,7 +33,7 @@ namespace MentorMatch.Data.Data
 
         public void AjouterDemande(DemandeMentorat demande)
         {
-            // TODO: Compléter
+            // Compléter
             _context.DemandesMentorat.Add(demande);
             _context.SaveChanges();
         }
@@ -44,7 +44,7 @@ namespace MentorMatch.Data.Data
         /// <param name="demande">La demande contenant les nouvelles valeurs (et l'identifiant de la demande à modifier)</param>
         public void ModifierDemande(DemandeMentorat demande)
         {
-            // TODO: Compléter
+            // Compléter
             //  - Une demande assignée à un mentor ne peut pas être modifiée.
 
             DemandeMentorat? demandeExistante = _context.DemandesMentorat.Find(demande.Id);
