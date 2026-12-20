@@ -170,16 +170,75 @@ namespace MentorMatch.Data
                 // DEMANDES TERMINÉES (date fin dépassée)
                 // ========================================
 
-                // TODO: Une demande terminée sans mentor
-                // TODO: Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
+                // Une demande terminée sans mentor
+                // Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
+
+                // Demande terminée sans mentor
+                new DemandeMentorat{
+                    Titre = "Demande terminée sans mentor",
+                    Description = "Cette demande est terminée et n'a pas de mentor assigné.",
+                    NumeroEtudiant = "0000000",
+                    Domaine = DomaineCompetence.AppWindows,
+                    DateFin = dateAujourdhui.AddDays(-5),
+                    EtudiantMentorId = null
+                },
+
+                // Demande terminée avec mentor (assignée à Marc)
+
+                new DemandeMentorat
+                {
+                    Titre = "Demande terminée avec mentor",
+                    Description = "Cette demande est terminée et a un mentor assigné.",
+                    NumeroEtudiant = "0000001",
+                    Domaine = DomaineCompetence.BasesDeDonnees,
+                    DateFin = dateAujourdhui.AddDays(-3),
+                    EtudiantMentorId = mentors[1].Id
+               },
 
                 // ========================================
                 // DEMANDES EN COURS (actives avec mentor assigné)
                 // ========================================
 
-                // TODO: Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
-                // TODO: Créer 2 autres demandes en cours avec différents mentor assignés
+                // Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
+                // Créer 2 autres demandes en cours avec différents mentor assignés
 
+                // 2 Demandes en cours avec le même mentor (Sophie)
+
+                new DemandeMentorat{
+                    Titre = "Demande en cours 1 avec mentor Sophie",
+                    Description = "Cette demande est en cours et a Sophie comme mentor.",
+                    NumeroEtudiant = "0000002",
+                    Domaine = DomaineCompetence.AppWindows,
+                    DateFin = dateAujourdhui.AddDays(7),
+                    EtudiantMentorId = mentors[0].Id
+                },
+
+                new DemandeMentorat{
+                    Titre = "Demande en cours 2 avec mentor Sophie",
+                    Description = "Cette demande est en cours et a Sophie comme mentor.",
+                    NumeroEtudiant = "0000003",
+                    Domaine = DomaineCompetence.AppWindows,
+                    DateFin = dateAujourdhui.AddDays(10),
+                    EtudiantMentorId = mentors[0].Id
+                },
+
+                // 2 Demandes en cours avec différents mentors (Marc et Emilie)
+                new DemandeMentorat{
+                    Titre = "Demande en cours 1 avec mentor Marc",
+                    Description = "Cette demande est en cours et a Marc comme mentor.",
+                    NumeroEtudiant = "0000004",
+                    Domaine = DomaineCompetence.BasesDeDonnees,
+                    DateFin = dateAujourdhui.AddDays(14),
+                    EtudiantMentorId = mentors[1].Id
+                },
+                new DemandeMentorat{
+                    Titre = "Demande en cours 2 avec mentor Emilie",
+                    Description = "Cette demande est en cours et a Emilie comme mentor.",
+                    NumeroEtudiant = "0000005",
+                    Domaine = DomaineCompetence.SecuriteClientServeur,
+                    DateFin = dateAujourdhui.AddDays(17),
+                    EtudiantMentorId = mentors[2].Id
+                }
 
             };
 
